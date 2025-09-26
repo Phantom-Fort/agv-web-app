@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Footer } from "@/components/layout/footer";
+import { useTranslations } from "@/hooks/useTranslations";
 import {
   ConnectButton,
   useActiveAccount,
@@ -141,6 +142,7 @@ function useContracts(
 
 /* ─────────────────────────── Page ─────────────────────────── */
 export default function StakingPage() {
+  const { t } = useTranslations();
   const account = useActiveAccount();
   const activeChain = useActiveWalletChain();
   const switchChain = useSwitchActiveWalletChain();
@@ -360,18 +362,18 @@ export default function StakingPage() {
             <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-2 flex-1">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 bg-clip-text text-transparent">
-                  AGV Protocol Staking
+                  {t('staking.protocolTitle')}
                 </h1>
                 <p className="text-sm sm:text-base md:text-lg text-white/80 max-w-2xl">
-                  Stake your {" "}
+                  {t('staking.stakeYour')} {" "}
                   <span className="font-semibold text-cyan-300">
                     {selectedCollection.charAt(0).toUpperCase() + selectedCollection.slice(1)}
                   </span>{" "}
-                  NFTs on {" "}
+                  {t('staking.nftsOn')} {" "}
                   <span className="font-semibold text-blue-300">
                     {CHAIN_CONFIG[chainKey].label}
                   </span>{" "}
-                  to earn rewards. Set a lock period (min 7 days).
+                  {t('staking.toEarnRewards')}
                 </p>
               </div>
               <div className="hidden sm:block">
@@ -619,7 +621,7 @@ function DurationPanel({
 
         <div className="flex items-center gap-4">
           <label htmlFor="duration" className="text-white/80 text-sm font-medium">
-            Duration (days):
+            {t('staking.durationDays')}
           </label>
           <input
             id="duration"
@@ -635,14 +637,14 @@ function DurationPanel({
         <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-3">
           <div className="flex items-center gap-2 mb-2">
             <Lock className="w-4 h-4 text-purple-300" />
-            <span className="text-purple-300 text-sm font-medium">Lock Period</span>
+            <span className="text-purple-300 text-sm font-medium">{t('staking.lockPeriod')}</span>
           </div>
           <p className="text-white/70 text-xs">
-            Your NFTs will be locked for {" "}
+            {t('staking.yourNftsWillBeLocked')} {" "}
             <span className="font-semibold text-purple-300">
-              {stakingDuration} day{stakingDuration > 1 ? "s" : ""}
+              {stakingDuration} {stakingDuration > 1 ? t('staking.daysPlural') : t('staking.days')}
             </span>
-            . You cannot withdraw until this period ends. Minimum staking period is 1 day.
+            . {t('staking.youCannotWithdraw')}
           </p>
         </div>
       </div>
@@ -798,11 +800,11 @@ function StakeFlow({
           <div>
             <h3 className="text-xl font-semibold text-white flex items-center gap-2">
               <Unlock className="w-5 h-5 text-green-400" />
-              Select NFTs to Stake
+              {t('staking.selectNftsToStake')}
             </h3>
-            <p className="text-white/60 text-sm mt-1">Detected in wallet on {CHAIN_CONFIG[chainKey].label}</p>
+            <p className="text-white/60 text-sm mt-1">{t('staking.detectedInWallet')} {CHAIN_CONFIG[chainKey].label}</p>
           </div>
-          <div className="text-sm text-white/60">{ownedUnstaked?.length || 0} available</div>
+          <div className="text-sm text-white/60">{ownedUnstaked?.length || 0} {t('staking.available')}</div>
         </div>
 
         {!accountAddress ? (
@@ -810,8 +812,8 @@ function StakeFlow({
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center">
               <Lock className="w-8 h-8 text-white/60" />
             </div>
-            <h4 className="text-white font-medium mb-2">Connect Your Wallet</h4>
-            <p className="text-white/60 text-sm">Connect to view and stake your NFTs</p>
+            <h4 className="text-white font-medium mb-2">{t('staking.connectYourWallet')}</h4>
+            <p className="text-white/60 text-sm">{t('staking.connectToView')}</p>
             <div className="mt-4">
               <ConnectButton client={client} />
             </div>
